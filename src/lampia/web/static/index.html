@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lampia</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Lampia</div>
+    <div id="status-strip" class="status-strip">
+      <span class="pill" id="pill-ble">ble: ?</span>
+      <span class="pill" id="pill-device">device: ?</span>
+      <span class="pill" id="pill-state">state: ?</span>
+      <span class="pill" id="pill-effect">effect: ?</span>
+    </div>
+    <nav class="tabs">
+      <button data-tab="discovery" class="active">Discovery</button>
+      <button data-tab="tester">Tester</button>
+      <button data-tab="mapping">Mapping</button>
+      <button data-tab="playground">Playground</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-discovery" class="tab active">
+      <h2>Discovery</h2>
+      <p class="hint">Scan for nearby BLE devices, probe one to identify its protocol, then commit it as your lamp.</p>
+      <div class="row">
+        <button id="scan-btn">Scan (6s)</button>
+        <input id="scan-prefix" placeholder="optional name prefix" />
+      </div>
+      <table id="device-table">
+        <thead><tr><th>Name</th><th>Address</th><th>RSSI</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div id="probe-result" class="card hidden">
+        <h3 id="probe-title">Probe result</h3>
+        <div id="probe-body"></div>
+      </div>
+    </section>
+
+    <section id="tab-tester" class="tab">
+      <h2>Tester</h2>
+      <p class="hint">Click a hook event to play its mapped effect via the daemon's state machine. Shift-click to play the state's effect <em>directly</em>, bypassing debounce.</p>
+      <div id="tester-grid"></div>
+      <h3>Recent events</h3>
+      <ul id="event-log"></ul>
+    </section>
+
+    <section id="tab-mapping" class="tab">
+      <h2>Mapping</h2>
+      <p class="hint">Edit which hook event maps to which state, and what each state looks like.</p>
+      <div class="row">
+        <label><input type="checkbox" id="advanced-toggle" /> Advanced mode (enables raw protocol writes in Playground)</label>
+      </div>
+      <h3>Events → States</h3>
+      <table id="event-state-table">
+        <thead><tr><th>Event</th><th>State</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <h3>States → Effects</h3>
+      <table id="state-effect-table">
+        <thead><tr><th>State</th><th>Kind</th><th>Effect</th><th>Preview</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <div class="row">
+        <button id="save-config">Save</button>
+        <span id="save-status"></span>
+      </div>
+    </section>
+
+    <section id="tab-playground" class="tab">
+      <h2>Playground</h2>
+      <div id="advanced-banner" class="warn">Advanced mode is off. Turn it on in the Mapping tab to enable raw protocol writes.</div>
+      <div id="playground-body" class="hidden">
+        <p class="hint">Send raw bytes to your lamp's write characteristic.</p>
+        <div class="row">
+          <label>Char UUID (blank = driver default)
+            <input id="raw-char" placeholder="0000fff3-..." />
+          </label>
+        </div>
+        <div class="row">
+          <label>Hex bytes
+            <input id="raw-hex" placeholder="7e 00 05 03 ff 00 00 00 ef" style="min-width:300px" />
+          </label>
+          <button id="raw-send">Send</button>
+        </div>
+        <h3>Quick commands</h3>
+        <div class="row">
+          <button class="quick-cmd" data-cmd="on">on</button>
+          <button class="quick-cmd" data-cmd="off">off</button>
+          <button class="quick-cmd" data-cmd="color" data-r="0" data-g="0" data-b="50">color 0 0 50 (dim blue)</button>
+          <button class="quick-cmd" data-cmd="color" data-r="255" data-g="0" data-b="0">color 255 0 0 (red)</button>
+          <button class="quick-cmd" data-cmd="color" data-r="0" data-g="255" data-b="0">color 0 255 0 (green)</button>
+        </div>
+        <h3>Recent raw writes</h3>
+        <ul id="raw-log"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

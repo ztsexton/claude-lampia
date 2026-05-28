@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.log
+.coverage
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code local state (must not be committed: contains per-user permissions)
+.claude/settings.local.json
+
+# Lampia runtime state — NEVER commit these; client.json contains the bearer token
+.lampia/
+**/.lampia/
+client.json
+hook-capture.jsonl
+hook-events.json
+daemon.log
